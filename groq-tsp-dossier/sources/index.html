@@ -24,12 +24,13 @@
     th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; vertical-align: top; }
     th { background: #f4f4f4; }
     code { font-size: .85em; overflow-wrap: anywhere; }
-    pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; padding: 16px; border: 1px solid #ddd; background: #f7f7f7; border-radius: 4px; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; padding: 12px 0 12px 14px; border-left: 2px solid #ccc; }
     pre code { font-size: inherit; }
     .note { font-size: 15px; color: #555; }
-    .tag { font: 12px system-ui, sans-serif; border: 1px solid #bbb; border-radius: 3px; padding: 1px 5px; margin-left: 4px; color: #555; white-space: nowrap; }
-    .copy-citation { display: block; margin: 0 0 8px auto; padding: 6px 10px; font: 14px system-ui, sans-serif; color: #224d76; background: #fff; border: 1px solid #bbb; border-radius: 4px; cursor: pointer; }
-    .site-footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 15px; }
+    .tag { font-size: 15px; font-style: italic; color: #666; white-space: nowrap; }
+    .tag::before { content: "("; } .tag::after { content: ")"; }
+    .copy-citation { display: block; margin: 0 0 6px auto; padding: 0; font: inherit; font-size: 14px; color: #224d76; background: none; border: 0; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; }
+    .site-footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #ddd; font-size: 15px; }
     .site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
     @media (max-width: 480px) { body { margin: 28px auto; padding: 0 18px; } h1 { font-size: 1.65rem; } }
   </style>
@@ -39,7 +40,7 @@
     <div id="maincontent">
 <h1>Sources</h1>
 
-<p>Each page gives a short overview, useful places to look, the sections of the report that rely on it, and a BibTeX citation. You can also <a href="/groq-tsp-dossier/references.bib">download the full bibliography</a>.</p>
+<p>Each page has a short summary, where to look, and a BibTeX entry. Everything is also in <a href="/groq-tsp-dossier/references.bib">references.bib</a>.</p>
 
 <p class="note">Links were checked on 1 December 2026. Groq has removed its old PDFs from groq.com, so the free copies of the ISCA papers, the GroqChip brief, and the GroqCard datasheet link to the Internet Archive. The ACM and anl.gov sites refuse automated checks, so open those in a browser. Sources that need a UVA login or the VPN are marked on their pages, with a free copy listed beside them where one exists.</p>
 
@@ -79,14 +80,12 @@
   <li><a href="/groq-tsp-dossier/sources/emani-pmbs2022.html">Emani et al., A Comprehensive Evaluation of Novel AI Accelerators for Deep Learning Workloads (PMBS at SC22)</a></li>
   <li><a href="/groq-tsp-dossier/sources/nvidia-t4-inference-overview.html">NVIDIA, AI Inference Platform Technical Overview (2018–2019 GPU baselines)</a></li>
 </ul>
-      <p style="margin-top: 30px"><a href="/groq-tsp-dossier/">← Home</a></p>
 
     </div>
   </main>
   <footer class="site-footer" role="contentinfo">
     <nav aria-label="Site">
       <a href="/groq-tsp-dossier/">Home</a>
-      <a href="/groq-tsp-dossier/DOSSIER.html">Dossier</a>
       <a href="/groq-tsp-dossier/sources/">Sources</a>
       <a href="/groq-tsp-dossier/references.bib">BibTeX</a>
       <a href="https://docs.google.com/presentation/d/1gkXL6dXkh3MvtW-ddlGYC9-TD-lIzrMrNWSUldHwp5o/edit?usp=sharing">Slides</a>
@@ -98,21 +97,21 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'copy-citation';
-      button.textContent = 'Copy BibTeX';
+      button.textContent = 'copy';
       pre.before(button);
       button.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(code.textContent);
-          button.textContent = 'Copied!';
+          button.textContent = 'Copied';
         } catch {
           const range = document.createRange();
           range.selectNodeContents(code);
           const selection = window.getSelection();
           selection.removeAllRanges();
           selection.addRange(range);
-          button.textContent = 'Selected — press Ctrl+C or ⌘C';
+          button.textContent = 'Selected; press Ctrl+C or ⌘C';
         }
-        setTimeout(() => { button.textContent = 'Copy BibTeX'; }, 2500);
+        setTimeout(() => { button.textContent = 'copy'; }, 2500);
       });
     });
   </script>

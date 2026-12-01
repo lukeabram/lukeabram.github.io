@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Groq TSP source dossier</title>
-  <meta name="description" content="Source dossier for a Groq Tensor Streaming Processor (Gen 1) report">
+  <title>Groq TSP sources</title>
+  <meta name="description" content="Reading list for a report on the first-generation Groq Tensor Streaming Processor">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f55036'/%3E%3C/svg%3E">
   <style>
     html { scrollbar-gutter: stable; background: #fff; color: #222; }
@@ -24,12 +24,13 @@
     th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; vertical-align: top; }
     th { background: #f4f4f4; }
     code { font-size: .85em; overflow-wrap: anywhere; }
-    pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; padding: 16px; border: 1px solid #ddd; background: #f7f7f7; border-radius: 4px; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; padding: 12px 0 12px 14px; border-left: 2px solid #ccc; }
     pre code { font-size: inherit; }
     .note { font-size: 15px; color: #555; }
-    .tag { font: 12px system-ui, sans-serif; border: 1px solid #bbb; border-radius: 3px; padding: 1px 5px; margin-left: 4px; color: #555; white-space: nowrap; }
-    .copy-citation { display: block; margin: 0 0 8px auto; padding: 6px 10px; font: 14px system-ui, sans-serif; color: #224d76; background: #fff; border: 1px solid #bbb; border-radius: 4px; cursor: pointer; }
-    .site-footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 15px; }
+    .tag { font-size: 15px; font-style: italic; color: #666; white-space: nowrap; }
+    .tag::before { content: "("; } .tag::after { content: ")"; }
+    .copy-citation { display: block; margin: 0 0 6px auto; padding: 0; font: inherit; font-size: 14px; color: #224d76; background: none; border: 0; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; }
+    .site-footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #ddd; font-size: 15px; }
     .site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
     @media (max-width: 480px) { body { margin: 28px auto; padding: 0 18px; } h1 { font-size: 1.65rem; } }
   </style>
@@ -37,24 +38,23 @@
 <body>
   <main>
     <div id="maincontent">
-<h1>Groq Tensor Streaming Processor (Gen 1) source dossier</h1>
+<h1>Groq Tensor Streaming Processor (Gen 1)</h1>
 
-<p>This is a source dossier for Groq’s first-generation Tensor Streaming Processor (TSP), the 14 nm chip described at ISCA 2020 and later sold as GroqChip and rebranded the LPU. Groq’s 2023–2024 LLM demos and GroqCloud ran on this same chip. The dossier brings together the two ISCA papers, Groq and partner documentation, independent benchmarks, and trade press, with a short guide to what each source covers and where to look.</p>
+<p>Sources for our report on Groq’s first-generation Tensor Streaming Processor: the 14 nm chip from the ISCA 2020 paper, later sold as GroqChip and renamed the LPU. GroqCloud and Groq’s 2023–24 LLM demos ran on it.</p>
 
-<p>The four main topics are: chip organization and functional units (functional slicing, superlanes, MXM, VXM, SXM, and ICUs); the memory system, streams, and scale-out (on-chip SRAM, stream registers, chip-to-chip links, and global memory); the ISA, compiler, host interface, and task invocation; and framing, other features, and performance.</p>
+<p>The report covers chip organization (functional slicing, superlanes, MXM, VXM, SXM, ICUs), the memory system and scale-out (SRAM, stream registers, chip-to-chip links), the ISA, compiler and host interface, and performance. Each source page below notes what it’s good for and where to look.</p>
 
-<p class="note">Prepared by Luke Abram, Pranav Subramanian, Aidan Szilagyi, and Abhi Satpathy · University of Virginia.</p>
+<p class="note">Luke Abram, Pranav Subramanian, Aidan Szilagyi, Abhi Satpathy. University of Virginia.</p>
 
-<h2 id="read">Read</h2>
+<h2 id="read">Links</h2>
 
 <ul>
-  <li><a href="/groq-tsp-dossier/DOSSIER.html">Dossier</a>: a guide to reading by report section, with our findings so far.</li>
-  <li><a href="/groq-tsp-dossier/sources/">Sources</a>: an overview of each source, grouped as primary, secondary, and performance.</li>
-  <li><a href="/groq-tsp-dossier/references.bib">BibTeX bibliography</a>: citations to copy into a LaTeX project.</li>
-  <li><a href="https://docs.google.com/presentation/d/1gkXL6dXkh3MvtW-ddlGYC9-TD-lIzrMrNWSUldHwp5o/edit?usp=sharing">Slides</a>: the presentation on the Groq TSP.</li>
+  <li><a href="/groq-tsp-dossier/sources/">Sources</a>, grouped as primary, secondary, and performance</li>
+  <li><a href="/groq-tsp-dossier/references.bib">references.bib</a></li>
+  <li><a href="https://docs.google.com/presentation/d/1gkXL6dXkh3MvtW-ddlGYC9-TD-lIzrMrNWSUldHwp5o/edit?usp=sharing">Slides</a></li>
 </ul>
 
-<h2 id="sources">Sources</h2>
+<h2 id="sources">All sources</h2>
 
 <ul>
   <li><a href="/groq-tsp-dossier/sources/abts-isca2020.html">Abts et al., Think Fast: A Tensor Streaming Processor (TSP) for Accelerating Deep Learning Workloads (ISCA 2020)</a></li>
@@ -80,7 +80,6 @@
   <footer class="site-footer" role="contentinfo">
     <nav aria-label="Site">
       <a href="/groq-tsp-dossier/">Home</a>
-      <a href="/groq-tsp-dossier/DOSSIER.html">Dossier</a>
       <a href="/groq-tsp-dossier/sources/">Sources</a>
       <a href="/groq-tsp-dossier/references.bib">BibTeX</a>
       <a href="https://docs.google.com/presentation/d/1gkXL6dXkh3MvtW-ddlGYC9-TD-lIzrMrNWSUldHwp5o/edit?usp=sharing">Slides</a>
@@ -92,21 +91,21 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'copy-citation';
-      button.textContent = 'Copy BibTeX';
+      button.textContent = 'copy';
       pre.before(button);
       button.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(code.textContent);
-          button.textContent = 'Copied!';
+          button.textContent = 'Copied';
         } catch {
           const range = document.createRange();
           range.selectNodeContents(code);
           const selection = window.getSelection();
           selection.removeAllRanges();
           selection.addRange(range);
-          button.textContent = 'Selected — press Ctrl+C or ⌘C';
+          button.textContent = 'Selected; press Ctrl+C or ⌘C';
         }
-        setTimeout(() => { button.textContent = 'Copy BibTeX'; }, 2500);
+        setTimeout(() => { button.textContent = 'copy'; }, 2500);
       });
     });
   </script>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NVIDIA B200 source dossier</title>
-  <meta name="description" content="Source dossier for an NVIDIA Blackwell B200 GPU report">
+  <title>NVIDIA B200 sources</title>
+  <meta name="description" content="Reading list for a report on the NVIDIA Blackwell B200 GPU">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2376b900'/%3E%3C/svg%3E">
   <style>
     html { scrollbar-gutter: stable; background: #fff; color: #222; }
@@ -24,12 +24,13 @@
     th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; vertical-align: top; }
     th { background: #f4f4f4; }
     code { font-size: .85em; overflow-wrap: anywhere; }
-    pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; padding: 16px; border: 1px solid #ddd; background: #f7f7f7; border-radius: 4px; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; padding: 12px 0 12px 14px; border-left: 2px solid #ccc; }
     pre code { font-size: inherit; }
     .note { font-size: 15px; color: #555; }
-    .tag { font: 12px system-ui, sans-serif; border: 1px solid #bbb; border-radius: 3px; padding: 1px 5px; margin-left: 4px; color: #555; white-space: nowrap; }
-    .copy-citation { display: block; margin: 0 0 8px auto; padding: 6px 10px; font: 14px system-ui, sans-serif; color: #224d76; background: #fff; border: 1px solid #bbb; border-radius: 4px; cursor: pointer; }
-    .site-footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 15px; }
+    .tag { font-size: 15px; font-style: italic; color: #666; white-space: nowrap; }
+    .tag::before { content: "("; } .tag::after { content: ")"; }
+    .copy-citation { display: block; margin: 0 0 6px auto; padding: 0; font: inherit; font-size: 14px; color: #224d76; background: none; border: 0; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; }
+    .site-footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #ddd; font-size: 15px; }
     .site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
     @media (max-width: 480px) { body { margin: 28px auto; padding: 0 18px; } h1 { font-size: 1.65rem; } }
   </style>
@@ -37,24 +38,23 @@
 <body>
   <main>
     <div id="maincontent">
-<h1>NVIDIA Blackwell B200 source dossier</h1>
+<h1>NVIDIA Blackwell B200</h1>
 
-<p>This is a source dossier for the NVIDIA Blackwell B200 data center GPU. It brings together NVIDIA documentation, research papers, independent measurements, and benchmark results, with a short guide to what each source covers and where to look.</p>
+<p>Sources for our report on the NVIDIA Blackwell B200 data center GPU: NVIDIA’s docs, research papers, independent microbenchmarks, and MLPerf results.</p>
 
-<p>The four main topics are: microarchitecture (SM organization, register file, functional units, fifth-generation tensor cores and Tensor Memory, scheduling); the ISA and memory consistency model (PTX, tcgen05, TMA, scopes and proxies); the memory system and interconnect (dual-die design, caches, HBM3e, NVLink); and specialized units and performance (Decompression Engine, Transformer Engine, MLPerf).</p>
+<p>The report covers the microarchitecture (SMs, fifth-gen tensor cores, Tensor Memory), the ISA and memory model (PTX, tcgen05, TMA), the memory system and interconnect (dual die, HBM3e, NVLink), and the specialized units and performance. Each source page below notes what it’s good for and where to look.</p>
 
-<p class="note">Prepared by Luke Abram, Pranav Subramanian, Aidan Szilagyi, and Abhi Satpathy · University of Virginia.</p>
+<p class="note">Luke Abram, Pranav Subramanian, Aidan Szilagyi, Abhi Satpathy. University of Virginia.</p>
 
-<h2 id="read">Read</h2>
+<h2 id="read">Links</h2>
 
 <ul>
-  <li><a href="/b200-dossier/DOSSIER.html">Dossier</a>: a guide to reading by report section, with our Section A findings.</li>
-  <li><a href="/b200-dossier/sources/">Sources</a>: an overview of each source, with section references.</li>
-  <li><a href="/b200-dossier/references.bib">BibTeX bibliography</a>: citations to copy into a LaTeX project.</li>
-  <li><a href="https://docs.google.com/presentation/d/1qLnFZ4H0zG_O-Kr2XyaFzifGp5MTa0_2jJIzZNLrpF0/edit?usp=sharing">Slides</a>: the presentation on the B200 architecture.</li>
+  <li><a href="/b200-dossier/sources/">Sources</a>, grouped by type</li>
+  <li><a href="/b200-dossier/references.bib">references.bib</a></li>
+  <li><a href="https://docs.google.com/presentation/d/1qLnFZ4H0zG_O-Kr2XyaFzifGp5MTa0_2jJIzZNLrpF0/edit?usp=sharing">Slides</a></li>
 </ul>
 
-<h2 id="sources">Sources</h2>
+<h2 id="sources">All sources</h2>
 
 <ul>
   <li><a href="/b200-dossier/sources/nvidia-blackwell-technical-overview.html">NVIDIA, Blackwell Architecture Technical Overview (whitepaper)</a></li>
@@ -86,7 +86,6 @@
   <footer class="site-footer" role="contentinfo">
     <nav aria-label="Site">
       <a href="/b200-dossier/">Home</a>
-      <a href="/b200-dossier/DOSSIER.html">Dossier</a>
       <a href="/b200-dossier/sources/">Sources</a>
       <a href="/b200-dossier/references.bib">BibTeX</a>
       <a href="https://docs.google.com/presentation/d/1qLnFZ4H0zG_O-Kr2XyaFzifGp5MTa0_2jJIzZNLrpF0/edit?usp=sharing">Slides</a>
@@ -98,21 +97,21 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'copy-citation';
-      button.textContent = 'Copy BibTeX';
+      button.textContent = 'copy';
       pre.before(button);
       button.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(code.textContent);
-          button.textContent = 'Copied!';
+          button.textContent = 'Copied';
         } catch {
           const range = document.createRange();
           range.selectNodeContents(code);
           const selection = window.getSelection();
           selection.removeAllRanges();
           selection.addRange(range);
-          button.textContent = 'Selected — press Ctrl+C or ⌘C';
+          button.textContent = 'Selected; press Ctrl+C or ⌘C';
         }
-        setTimeout(() => { button.textContent = 'Copy BibTeX'; }, 2500);
+        setTimeout(() => { button.textContent = 'copy'; }, 2500);
       });
     });
   </script>
